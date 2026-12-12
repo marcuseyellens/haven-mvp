@@ -48,7 +48,7 @@ npm run ci
 #    或用任意防火墙观察 haven 进程：不应出现任何出站连接
 ```
 
-核心层无任何 `fetch` / `XMLHttpRequest` / WebSocket / 分析 SDK；导出清单中 `telemetry_endpoints: 0`。
+核心层无任何 `fetch` / `XMLHttpRequest` / WebSocket / 分析 SDK；导出清单中 `telemetry_endpoints: 0`。生产构建中唯一外部字符串是 React 官方错误文档链接（`reactjs.org/docs/error-decoder`），属于框架文档引用而非回传端点，CI 已显式白名单。
 
 ## 十项 CI 门禁（HDR-01～10）
 

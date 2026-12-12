@@ -24,7 +24,8 @@ jobs:
         run: npm run ci
       - name: 构建产物无回传端点复核
         run: |
-          if grep -rEo 'https?://[^"'"'"' )]+' dist/ | grep -v 'www.w3.org'; then
+          # 白名单：W3C 命名空间与 React 官方错误文档链接均非回传端点
+          if grep -rEo 'https?://[^"'"'"' )]+' dist/ | grep -vE 'www\.w3\.org|reactjs\.org/docs/error-decoder'; then
             echo "构建产物含外传端点，阻断发布"; exit 1
           fi
           echo "构建产物零回传端点 ✓"
