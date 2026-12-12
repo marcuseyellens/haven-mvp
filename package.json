@@ -1,0 +1,30 @@
+{
+  "name": "haven-mvp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Haven（避风港）— 本地优先的数字主权工作台 MVP。无账号、无服务器、无遥测。",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ci": "node scripts/ci-check.mjs"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.2.1",
+    "@noble/hashes": "^1.8.0",
+    "lucide-react": "^1.91.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

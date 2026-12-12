@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html data-page-node-id="KApfVlKlxTki8E01A6hSuD" lang="zh-CN">
+<head data-page-node-id="qiDReSx31ZkRjy3gQ7GGLL">
+<script data-page-node-id="UbDStLQPnEzPYCtuScD96Z" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="ocFWUVYMg7An4r6de4fUuY" charset="UTF-8">
+<meta data-page-node-id="Gcw9EdIjhJHpAA0ItDX1um" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="3JFo9NJ9B9B0j1sHtEgmC4" data-pnid-children="FLGm7Th6gnNh9n75CcC2Nt">Haven 避风港 · 高保真交互原型</title>
+<style data-page-node-id="R2qB2p1ti5EyylSMnKGoW3" data-pnid-children="ev0Wdk3mxuyasQWqT0Ebmz">
+  :root{
+    --teal:#0D9488; --teal-d:#0F766E; --teal-l:#E6F5F2;
+    --ink:#1F2937; --sub:#6B7280; --line:#E5E7EB; --bg:#F3F5F4;
+    --ok:#0F9D6E; --ok-bg:#E7F7F0; --bad:#E5484D; --bad-bg:#FDECEC;
+    --warn:#D97706; --warn-bg:#FEF3E2; --info:#2563EB; --info-bg:#E8F0FE;
+    --gold:#B45309;
+    --shadow:0 18px 50px rgba(6,60,55,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(160deg,#052e2b 0%,#0f766e 48%,#134e4a 100%);
+    min-height:100vh;color:var(--ink);display:flex;flex-direction:column;align-items:center;
+    padding:32px 16px 60px;
+  }
+  .top{color:#fff;text-align:center;max-width:760px;margin-bottom:26px}
+  .top .badge{display:inline-block;font-size:12px;letter-spacing:.12em;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+  .top h1{font-size:27px;font-weight:800;letter-spacing:.02em;margin-bottom:8px}
+  .top h1 span{color:#5EEAD4}
+  .top p{font-size:14px;line-height:1.7;color:#CCFBF1}
+  .top .lens{margin-top:12px;font-size:13px;color:#CCFBF1;background:rgba(255,255,255,.08);
+    border-left:3px solid #2DD4BF;padding:9px 14px;border-radius:0 8px 8px 0;text-align:left}
+
+  .stage{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+  .nav-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.1);color:#fff;font-size:24px;cursor:pointer;transition:.2s}
+  .nav-btn:hover{background:rgba(255,255,255,.22);transform:scale(1.06)}
+
+  .phone{width:390px;height:800px;background:#000;border-radius:52px;padding:11px;
+    box-shadow:var(--shadow);position:relative;flex:none}
+  .screen-wrap{width:100%;height:100%;background:var(--bg);border-radius:42px;overflow:hidden;
+    position:relative;display:flex;flex-direction:column}
+  .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:150px;height:30px;
+    background:#000;border-radius:0 0 18px 18px;z-index:30}
+  .statusbar{height:46px;flex:none;display:flex;justify-content:space-between;align-items:center;
+    padding:0 26px;font-size:13px;font-weight:600;color:var(--ink);z-index:20;padding-top:6px}
+  .statusbar .icons{display:flex;gap:6px;align-items:center}
+  .bars{display:flex;gap:2px;align-items:flex-end;height:12px}
+  .bars i{width:3px;background:var(--ink);border-radius:2px;display:block}
+  .bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:8px}
+  .bars i:nth-child(3){height:10px}.bars i:nth-child(4){height:12px}
+  .wifi{width:14px;height:11px;border:2px solid var(--ink);border-top-color:transparent;
+    border-left-color:transparent;border-right-color:transparent;border-radius:50%}
+  .batt{width:22px;height:11px;border:1.5px solid var(--ink);border-radius:3px;position:relative}
+  .batt:after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;background:var(--ink);border-radius:0 2px 2px 0}
+  .batt i{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:70%;background:var(--ink);border-radius:1px}
+
+  .navbar{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
+  .navbar .title{font-size:16px;font-weight:700}
+  .navbar .back{font-size:20px;color:var(--sub);width:24px}
+  .navbar .act{font-size:13px;color:var(--teal);font-weight:600}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+  .logo .m{width:26px;height:26px;background:var(--teal);border-radius:8px;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px}
+
+  .content{flex:1;overflow-y:auto;padding-bottom:14px}
+  .content::-webkit-scrollbar{display:none}
+  .home-ind{height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+  .home-ind i{width:120px;height:5px;background:#111;border-radius:3px}
+
+  .screen{display:none;height:100%;flex-direction:column}
+  .screen.active{display:flex}
+
+  .pad{padding:18px 18px 6px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .h-hero{font-size:22px;font-weight:800;line-height:1.35;margin-bottom:8px;color:#111827}
+  .h-hero em{font-style:normal;color:var(--teal)}
+  .sub{font-size:13px;color:var(--sub);line-height:1.6}
+  .btn{display:block;width:100%;background:var(--teal);color:#fff;border:none;border-radius:14px;
+    padding:15px;font-size:15px;font-weight:700;text-align:center;box-shadow:0 8px 20px rgba(13,148,136,.28)}
+  .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
+  .btn.warn{background:var(--bad)}
+  .sec-title{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin:20px 2px 10px}
+
+  /* S1 本机总览 */
+  .hero-status{background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px}
+  .hero-top{display:flex;justify-content:space-between;align-items:center}
+  .presence{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+  .presence .led{width:11px;height:11px;border-radius:50%;background:#6EE7B7;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+  .hero-big{font-size:13px;opacity:.9;margin-top:14px}
+  .stats{display:flex;gap:10px;margin-top:14px}
+  .stat{flex:1;background:rgba(255,255,255,.16);border-radius:11px;padding:10px;text-align:center}
+  .stat b{font-size:18px;display:block}.stat span{font-size:10px;opacity:.9}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:104px}
+  .tile .ti{font-size:20px;margin-bottom:8px}
+  .tile .tn{font-size:13px;font-weight:700;color:#374151}
+  .tile .td{font-size:11px;color:var(--sub);line-height:1.5;margin-top:4px}
+  .tile .badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;display:inline-block;margin-top:8px}
+  .badge.g{background:var(--ok-bg);color:var(--ok)}.badge.o{background:var(--warn-bg);color:var(--warn)}
+  .rowline{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:#fff;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:9px}
+  .rowrow{display:flex;justify-content:space-between;font-size:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .rowrow:last-child{border:none}
+  .rowrow b{color:#374151}
+
+  /* vault */
+  .vault-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:9px}
+  .vrow{display:flex;align-items:center;gap:11px}
+  .keyic{width:34px;height:34px;border-radius:9px;background:var(--teal-l);color:var(--teal-d);
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .vinfo{flex:1}
+  .vname{font-size:13px;font-weight:700;color:#374151}
+  .vmeta{font-size:11px;color:var(--sub);margin-top:3px}
+  .masked{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--sub);
+    background:#F3F4F6;padding:3px 8px;border-radius:6px;letter-spacing:.05em}
+  .pill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px}
+  .pill.g{background:var(--ok-bg);color:var(--ok)}.pill.w{background:var(--warn-bg);color:var(--warn)}
+
+  /* token */
+  .scope{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;
+    background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:8px}
+  .scope .sn{font-size:13px;font-weight:600}
+  .scope .sd{font-size:11px;color:var(--sub);margin-top:3px}
+  .toggle{width:42px;height:24px;border-radius:12px;background:#D1D5DB;position:relative;transition:.2s;flex:none}
+  .toggle i{width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .toggle.on{background:var(--teal)}
+  .toggle.on i{left:21px}
+  .slider{height:5px;background:#E5E7EB;border-radius:3px;margin:6px 0}
+  .slider i{display:block;height:100%;width:45%;background:var(--teal);border-radius:3px}
+  .token-out{background:#0F172A;color:#5EEAD4;font-family:ui-monospace,Menlo,monospace;font-size:11px;
+    padding:12px;border-radius:10px;line-height:1.6;margin-top:10px;word-break:break-all}
+
+  /* approval */
+  .req{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px}
+  .req .rh{display:flex;justify-content:space-between;align-items:center}
+  .req .who{font-size:13px;font-weight:700}
+  .req .act-tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--warn-bg);color:var(--warn)}
+  .req .desc{font-size:12px;color:#4B5563;margin:9px 0;line-height:1.6}
+  .req .meta{font-size:11px;color:var(--sub);margin-bottom:11px}
+  .req .btns{display:flex;gap:8px}
+  .req .btns button{flex:1;padding:9px;font-size:12px;font-weight:700;border-radius:9px;cursor:pointer}
+  .allow{background:var(--teal);color:#fff;border:none}
+  .deny{background:#fff;color:var(--sub);border:1px solid var(--line)}
+
+  /* presence */
+  .presence-hero{border-radius:18px;padding:26px;text-align:center;color:#fff;
+    background:linear-gradient(150deg,#0D9488,#14B8A6);margin-bottom:14px}
+  .presence-hero .ring{width:88px;height:88px;border-radius:50%;border:5px solid rgba(255,255,255,.35);
+    margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+  .presence-hero .ring:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+  .presence-hero h3{font-size:18px;margin-bottom:5px}
+  .presence-hero p{font-size:12px;opacity:.9;line-height:1.5}
+  .phone-mini{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:13px 15px;margin-bottom:9px}
+  .phone-mini .pi{width:34px;height:34px;border-radius:9px;background:var(--teal-l);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+  .phone-mini .pt{font-size:13px;font-weight:600}
+  .phone-mini .pd{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* outflow map */
+  .app-row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}
+  .app-row .ar-h{display:flex;justify-content:space-between;align-items:center}
+  .app-row .an{font-size:13px;font-weight:700}
+  .app-row .dest{font-size:11px;color:var(--sub);margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+  .app-row .flag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+  .flag.bad{background:var(--bad-bg);color:var(--bad)}
+  .flag.ok{background:var(--ok-bg);color:var(--ok)}
+  .flag.unk{background:var(--warn-bg);color:var(--warn)}
+  .link-viz{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11px;color:var(--sub)}
+  .link-viz .line{flex:1;height:1px;background:var(--line)}
+
+  /* carry */
+  .carry-hero{background:linear-gradient(135deg,#0F766E,#0D9488);color:#fff;border-radius:16px;
+    padding:18px;text-align:center;margin-bottom:14px}
+  .carry-hero .ic{font-size:28px}
+  .carry-hero h3{font-size:17px;margin:7px 0 5px}
+  .carry-hero p{font-size:12px;opacity:.9;line-height:1.5}
+  .pack{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;
+    display:flex;justify-content:space-between;align-items:center}
+  .pack .pn{font-size:13px;font-weight:600}
+  .pack .ps{font-size:11px;color:var(--sub);margin-top:3px}
+  .pack .sz{font-size:12px;font-weight:700;color:var(--teal)}
+  .checksum{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--teal);
+    background:var(--teal-l);padding:10px;border-radius:9px;margin-top:4px;word-break:break-all}
+
+  /* limits */
+  .limit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}
+  .limit b{font-size:13px;color:#374151}
+  .limit p{font-size:12px;color:var(--sub);line-height:1.6;margin-top:5px}
+  .why{background:var(--teal-l);border-radius:12px;padding:14px;font-size:12px;color:var(--teal-d);line-height:1.65}
+
+  .h-hero{font-size:22px;font-weight:800;line-height:1.35;margin-bottom:8px;color:#111827}
+  .h-hero em{font-style:normal;color:var(--teal)}
+  .sub{font-size:13px;color:var(--sub);line-height:1.6}
+  .pad{padding:18px 18px 6px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .big-num{font-size:30px;font-weight:800;color:var(--teal-d)}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+  .stat .sv{font-size:22px;font-weight:800;color:#111827}
+  .stat .sl{font-size:11px;color:var(--sub);margin-top:4px}
+  .btn{display:block;width:100%;background:var(--teal);color:#fff;border:none;border-radius:14px;
+    padding:15px;font-size:15px;font-weight:700;text-align:center;box-shadow:0 8px 20px rgba(13,148,136,.26)}
+  .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal);box-shadow:none}
+  .sec-title{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin:18px 2px 10px}
+
+  .footbar{margin-top:26px;color:#CCFBF1;text-align:center;max-width:760px}
+  .dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+  .dots button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(255,255,255,.3);cursor:pointer;transition:.2s}
+  .dots button.on{background:#2DD4BF;width:26px;border-radius:5px}
+  .scene{font-size:14px;color:#fff;line-height:1.7;min-height:48px}
+  .scene b{color:#5EEAD4}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .tabs button{font-size:12px;color:#99F6E4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+    padding:7px 11px;border-radius:8px;cursor:pointer;transition:.2s}
+  .tabs button:hover{background:rgba(255,255,255,.18);color:#fff}
+  .tabs button.on{background:#0D9488;border-color:#2DD4BF;color:#fff}
+  .legend{margin-top:18px;font-size:12px;color:#5EEAD4}
+</style>
+</head>
+<body data-page-node-id="yoXzHxOGllsmj4bRdbV5IL">
+
+<div data-page-node-id="BNwxjQqQgSHxL4biaoHSy9" class="top">
+  <span data-page-node-id="IzpKRVm0qpP5Y5ZbgGVKZP" class="badge"><!--pnid:ntPBqkQZ8OB4VCB4Ib5dRI-->高保真交互原型 · PROTOTYPE v1.0</span>
+  <h1 data-page-node-id="IlAlBu93SDotwsBid6AW6f"><!--pnid:OUA3BZV5K8MIfPnojkb7zA-->Haven <span data-page-node-id="iGIS96UDRnX5oIgFX0wqHq"><!--pnid:Qtmk3XS3o2ykJERpnvMr87-->避风港</span></h1>
+  <p data-page-node-id="D6gK3MI94GJRKgdnZiPRY7"><!--pnid:9AEstU9NSaoMCku0J4hrIA-->本地优先的数字主权工作台——你的密钥、数据、权限、信任全留本机。无账号、无服务器、无遥测。<b data-page-node-id="dM2hzvUuKe3iOKFz0PUNUa" style="color:#fff"><!--pnid:Ez3a8CUD8QZ86KZnIXimJ6-->AI agent 能用你的密钥，但看不到它。</b></p>
+  <div data-page-node-id="4hE5NJIZpsyqnABTXY0P2U" class="lens"><!--pnid:RfcBAUDGL1nY0XpvuYhKfR-->设计视角：从用户「把密钥交给 AI 到底安不安全」的顾虑出发。每屏回答用户当下的一个真实担忧，而不是罗列安全特性。</div>
+</div>
+
+<div data-page-node-id="uXVZtn2YzQSEsSCPJesBXv" class="stage">
+  <button data-page-node-id="KCran9Ax6RhjKpMfxIjkkj" aria-label="上一屏" class="nav-btn" id="prev"><!--pnid:n3vd2yTn51JOzsR0ncjQFj-->‹</button>
+
+  <div data-page-node-id="tbXPlZo89ca66exdDo889o" class="phone">
+    <div data-page-node-id="r1keEoxe6Ml7SDq1s3P74Z" class="notch"></div>
+    <div data-page-node-id="gD8OK7G8Mcr5ylaTU3EUEI" class="screen-wrap">
+      <div data-page-node-id="bZ4Tq4JhjWW5GZaQfSTNET" class="statusbar">
+        <span data-page-node-id="i44ZIYtGuo6kQevZdW3LjY"><!--pnid:IqvX41iFzRUaGvnwE26OHM-->9:41</span>
+        <span data-page-node-id="7Thond5GWC6ld71MN1wG7g" class="icons">
+          <span data-page-node-id="R3VnGF4Kn4bj0JPj0P7JAQ" class="bars"><i data-page-node-id="rB4cKILu5wajsH71moIjix"></i><i data-page-node-id="smJG5QUQXxRvc74gSkQsSo"></i><i data-page-node-id="gxj2Silj9M8YUabOtIgDdf"></i><i data-page-node-id="vpdmgM0IwDjkVqPiOuOdZ7"></i></span>
+          <span data-page-node-id="PeK4JKFdoIb0gfGUWlpnpi" class="wifi"></span>
+          <span data-page-node-id="4asrHCNPuw0dt2MrE9ippH" class="batt"><i data-page-node-id="runs3MYQ6rNGtdBQA6scIB"></i></span>
+        </span>
+      </div>
+
+      <!--pnid:VCZWvKjq1ACFa2rRLKQcf9--><!-- S0 本机总览 -->
+      <div data-page-node-id="XmWLmGYjZLP7HswqnY4mm3" class="screen active" data-s="0">
+        <div data-page-node-id="mPuk9JSMDa6tnMB9EvEkjX" class="navbar">
+          <div data-page-node-id="RuJkYjbIBWm4ijNvLtt4D4" class="logo"><span data-page-node-id="LWZuEEFbBiavMMUi6Wpssh" class="m"><!--pnid:7DeqQrHQUSuxb5KSG8VEdN-->H</span><!--pnid:PZ6p3B6gyCHE1WBXIL9SS9--> Haven</div>
+          <div data-page-node-id="PvbZfTB8EgzhgJG80TxR84" class="act"><!--pnid:QEf4y99waaVkO5JaraVVph-->设置</div>
+        </div>
+        <div data-page-node-id="3ofjP2FpNjExxB5VdciuHd" class="content">
+          <div data-page-node-id="L1dUIfCMqkvMofp2AFRYnU" class="pad">
+            <div data-page-node-id="4HxRx6LqVPaFKt5awUnCUQ" class="h-hero"><!--pnid:Hx8fxLhES76YEjhbSo1QXn-->你的东西，<br data-page-node-id="nlX172gfryIGluMH4cFGYM"><em data-page-node-id="F1dSlfAKQAvWy6f3MQ5AZB"><!--pnid:hrkq3PeY1cMWXAMF2m4S5H-->始终在你手里。</em></div>
+            <div data-page-node-id="hqy9zg9ifyQQIi5SZ6cG8F" class="sub" style="margin-bottom:14px"><!--pnid:04DXkq0eLhrTLZioTq4LLe-->本机状态一眼可见 · 无需账号即用</div>
+            <div data-page-node-id="J6pcg5xy8hw7BjkQtXbxFS" class="presence-hero" style="padding:18px">
+              <div data-page-node-id="m7JFjYUnsaGnlAfHzE1zAp" style="display:flex; align-items:center; gap:12px">
+                <div data-page-node-id="GrJA9oCwFhAbJ5Pg9msJX1" style="width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.3)"></div>
+                <div data-page-node-id="2osVHm9pxJcClIljD09IXw" style="text-align:left"><div data-page-node-id="84e493XrPe05dUi72arB6H" style="font-size:15px; font-weight:800"><!--pnid:tU45GHucrcimypNlIvcBqF-->手机在场 · 访问已担保</div>
+                  <div data-page-node-id="gf9buTw1Qz0GV8jiil5YY3" style="font-size:11px; opacity:.9"><!--pnid:7ReOhFbzQGvyAVv9eDU8Tp-->离开即自动停止，无需你操作</div></div>
+              </div>
+            </div>
+            <div data-page-node-id="M2XEd9ZBiKBXl33ENhyzSq" class="stat-grid">
+              <div data-page-node-id="Qg3SL07oMs1Kk1STFV7yoV" class="stat"><div data-page-node-id="4lbkR3T3VBnaKNUUnO7sU2" class="sv"><!--pnid:DukAcLmqoQVPjq9s9mjw2V-->12</div><div data-page-node-id="iPza22jEpEBTTCf6toWY8a" class="sl"><!--pnid:sdq3PhVTFeqJu1EfLvXX8F-->本地密钥</div></div>
+              <div data-page-node-id="3Rol4HgJmedIbGOe6RMKGw" class="stat"><div data-page-node-id="BQFFP39E3QShpeOrDaw6li" class="sv"><!--pnid:LoiPjohkegwz2hBpIK9KTv-->3</div><div data-page-node-id="mB0gNJ3zBO1uAtvQUHb7xs" class="sl"><!--pnid:1itZUigw0ulgNs8I8XhAXm-->待你批准</div></div>
+              <div data-page-node-id="2bc9K5SGnEtpZP1mTtDuZu" class="stat"><div data-page-node-id="2cnFrYqXJxFAu84ay4vlRV" class="sv"><!--pnid:dWy0dwp4ixACLblZiDX2yh-->2.4 GB</div><div data-page-node-id="szd8WedLmQpZpytoSvhi2a" class="sl"><!--pnid:sTltInFr1vt4TqMeBxYK8d-->本地数据</div></div>
+              <div data-page-node-id="pvsMwtoIIljOxHFy7FW9FO" class="stat"><div data-page-node-id="Q58bywttNH3mVuXTw4owI5" class="sv" style="color:var(--bad)"><!--pnid:3mxj6Hui11aJJkps0PxMdD-->1</div><div data-page-node-id="XxLcFBPIlkErG1nleJxOME" class="sl"><!--pnid:SENNcskDADtTyTdc5Ko9gW-->异常外传已拦截</div></div>
+            </div>
+            <div data-page-node-id="9okx4d1K5UhYaaVkiql8ON" class="sec-title"><!--pnid:TUogc9Z1EkeQD2wI0T4Sj0-->常用</div>
+            <div data-page-node-id="uqzZdpew27smDnG4ZU1G5c" class="phone-mini" onclick="go(2)"><div data-page-node-id="YMc7fRT3YAcct5GSGIWvUx" class="pi"><!--pnid:7LU9hvccl7tMEjxBxNyY0A-->🔐</div><div data-page-node-id="z1Jll8SFszy4zpd0vZcqZZ" style="flex:1">
+              <div data-page-node-id="6DcdH6dsA3B4ceEkvSwAIa" class="pt"><!--pnid:XQHbMkmvgr5Zs6g1P4ecZ2-->密钥保险柜</div><div data-page-node-id="UpAfhD4RBSsNNEMNvGkoHs" class="pd"><!--pnid:bk4hMGeXYBCF3AXvijau9p-->agent 用而不见 · 永不显示明文</div></div><div data-page-node-id="F1S8nOH8LD6MZNMLGzCCmy" class="act"><!--pnid:cU7OcexV3CtEkxOCJxM7AU-->›</div></div>
+            <div data-page-node-id="jLpr7uPXaETuooRE5UA2Gu" class="phone-mini" onclick="go(4)"><div data-page-node-id="dp1opaK3V7mRhObyYb1NVx" class="pi"><!--pnid:hdZfCp8yvRlJCsWEYJp154-->⏱</div><div data-page-node-id="D3H4YeBgLcUP9T97J9woWd" style="flex:1">
+              <div data-page-node-id="3qoWFexWmY7T5zccfJtLAf" class="pt"><!--pnid:O00xdWd1ptdFSO3yfLDq7W-->在场与认证</div><div data-page-node-id="3tZGGuyR7fqoQAiUBFJS5N" class="pd"><!--pnid:Y3uK5e6alWfgwgx1iRRgGe-->靠设备在场，不靠画像</div></div><div data-page-node-id="9KGs99ToRXYobBL4lDD2X9" class="act"><!--pnid:mIDYv3ODaoDCWjsjDkWp4Z-->›</div></div>
+            <div data-page-node-id="tpLVhUrjuBMfeQTDDMAfnM" class="phone-mini" onclick="go(6)"><div data-page-node-id="DiZYw3eab6Aq8jecOjhxqI" class="pi"><!--pnid:PlDH1Ai1NAXBRCxeiDP8N9-->📦</div><div data-page-node-id="CFCH5wLX9935Eb84hsFZ7m" style="flex:1">
+              <div data-page-node-id="UfgtVbF6UWp4SPJEgaojZz" class="pt"><!--pnid:FLdznO81LgH2rYpsMyMvgH-->携带中心</div><div data-page-node-id="O02BTdguUOgBYBTWOGMm7i" class="pd"><!--pnid:FvU0Y2tjaLcQL64q0uBCeV-->一键整包带走，不锁定</div></div><div data-page-node-id="uHWjyW9eVnjOnOTClYoVpr" class="act"><!--pnid:ZmqjoURu91J4JtNylRPrCt-->›</div></div>
+          </div>
+        </div>
+        <div data-page-node-id="IG5T6efwQkGXUC8zVLTneI" class="home-ind"><i data-page-node-id="UJbZO1GSCar3QTRVLdSOWr"></i></div>
+      </div>
+
+      <!--pnid:IuIYKhtLeBcn1bnlHyVu5O--><!-- S1 密钥保险柜 -->
+      <div data-page-node-id="aSAHkeel6Tu0Rd04lxYlYp" class="screen" data-s="1">
+        <div data-page-node-id="Kz73GAV8rzte4uc5KKrSZs" class="navbar">
+          <div data-page-node-id="lpjBXzXcyYc8KEOSDAAOCC" class="back" onclick="go(0)"><!--pnid:Ca8KPrXcEben9fZRyWifLA-->‹</div>
+          <div data-page-node-id="WqQNXMill19vJY33MhFEdQ" class="title"><!--pnid:LIoRYZjDT2HJJfSI453G5V-->密钥保险柜</div>
+          <div data-page-node-id="z8xLeXUgYqTJRrjZX71XLl" class="act" onclick="go(2)"><!--pnid:Wno4YQbm2MJ3a8t2eqE2WN-->＋ 签发</div>
+        </div>
+        <div data-page-node-id="NVyKP2vlHnMbqp3hcXUNvO" class="content">
+          <div data-page-node-id="XFkNrFEYOROIoGDRIuAhkW" class="pad">
+            <div data-page-node-id="sH0uiUGzgcMgNuc3sia8TB" class="sub" style="margin-bottom:12px"><!--pnid:OiLzH0i31UEPp670eS76L5-->全部加密存本机。明文从不显示、不进日志、不进 AI 上下文。</div>
+            <div data-page-node-id="WMuxQ5mqfDduoA1iBtare1" class="req" style="margin-bottom:12px">
+              <div data-page-node-id="YWiUBw42hvxbjPNyRmE6Hv" class="rh"><span data-page-node-id="0RNGVvEdntIfSyvtlBMP2J" class="who"><!--pnid:CylPjp9GcyS4kVBa1fg12W-->OpenAI API key</span><span data-page-node-id="mUJc6hRi0tBchCVEEY1Gq1" class="pill g"><!--pnid:idw3wIlIxxE8EDbEYHuxjQ-->已绑定 agent</span></div>
+              <div data-page-node-id="QlQNXnUhoSSRjHIZ0FxbW0" class="masked" style="margin-top:9px; display:inline-block"><!--pnid:yDbMk1tpaQcAdDryzuePlJ-->sk-••••••••••••••••4f2a</div>
+              <div data-page-node-id="s70LIA5vRo7352X0rLyBt7" class="meta" style="margin-top:8px"><!--pnid:L1iTpkzzGjs24qzUn4zc7W-->最近使用：今天 10:24 · 经能力令牌调用</div>
+            </div>
+            <div data-page-node-id="wH8yFnPr7ZwhYA6bvAXuJH" class="req" style="margin-bottom:12px">
+              <div data-page-node-id="4mk3TospISSocN2t5EIIh9" class="rh"><span data-page-node-id="Trxd9ltONRObLJlD46fV6W" class="who"><!--pnid:F5IJYQ4BKkpdVPOuWHfmy0-->GitHub token</span><span data-page-node-id="9YkPUBIZ0Tn4NDogcMc8Qh" class="pill g"><!--pnid:RzvIVLxTRnFMsTQCA5M44s-->已绑定 agent</span></div>
+              <div data-page-node-id="9h2ff7a0XOYoLXWdf5AUo0" class="masked" style="margin-top:9px; display:inline-block"><!--pnid:MVTm75vXQYeUAs8HCA5paU-->ghp_••••••••••••••9c1d</div>
+              <div data-page-node-id="VXFdSe1jjdVOdUivFMb6tC" class="meta" style="margin-top:8px"><!--pnid:9bjxP955jHF8hsiJk3DjIt-->最近使用：昨天 16:40 · 只读 scope</div>
+            </div>
+            <div data-page-node-id="8ff62beDvee1rnR6GVRd9V" class="req" style="margin-bottom:12px">
+              <div data-page-node-id="rVEmTb6zq4tIJyRrdG8MR5" class="rh"><span data-page-node-id="LsvIlDlFErWmQ4gm7a2JAw" class="who"><!--pnid:AeA5jxjHmWXedK3qJYqKzn-->数据库连接串</span><span data-page-node-id="5GQHiz7egk2PjuxrEC4wEq" class="pill w"><!--pnid:WXg4Y4nrLqXBCrUHxt6BSZ-->未绑定</span></div>
+              <div data-page-node-id="ohdwJrPKkKZuJ9XOCFJRZT" class="masked" style="margin-top:9px; display:inline-block"><!--pnid:xWzBqeAoUt95Kfui1IEaZl-->postgres://••••••••••</div>
+              <div data-page-node-id="oWKMwtpIzoBYvQvRI6E4TW" class="meta" style="margin-top:8px"><!--pnid:jYqIXHxetSPqibbzkKmegd-->从未被任何 agent 调用</div>
+            </div>
+            <div data-page-node-id="1UC5pLmWDlcu8Bc6S1phxQ" class="why"><!--pnid:uzQN1h6xQGPR59O16wxJFG-->密钥明文连你自己在这里都看不到——这就是「可用不可见」。要给别人用，请走能力令牌。</div>
+          </div>
+        </div>
+        <div data-page-node-id="eXwqoIX3fWeJLjXVLKZug8" class="home-ind"><i data-page-node-id="EPb4iQ95BugJxGS8uQF3W9"></i></div>
+      </div>
+
+      <!--pnid:ysZvSCcezsO1GzDCVO7dDI--><!-- S2 签发能力令牌 -->
+      <div data-page-node-id="HnoVB8LJ1GhHoKZUHnC2th" class="screen" data-s="2">
+        <div data-page-node-id="2Kz21q3o3KfUULattzFIC1" class="navbar">
+          <div data-page-node-id="5wmTIwKyL2LteJqcmYTWkX" class="back" onclick="go(1)"><!--pnid:2aNMzATT5DXCtP2BO6K0NJ-->‹</div>
+          <div data-page-node-id="xiVOC7E3vxXNvTD8CkaNGZ" class="title"><!--pnid:U7vdankCacsrJ8Aq9wEVpG-->签发能力令牌</div>
+          <div data-page-node-id="8vCuCIF0u8oVp6TipP1Qo1" class="act"></div>
+        </div>
+        <div data-page-node-id="giyEFl9jGuxzOLkTNyuW0Q" class="content">
+          <div data-page-node-id="OoCQ4pzaeqx7UULbCMCYzL" class="pad">
+            <div data-page-node-id="Fkhm7QW7aO7CyMLw8QImaG" class="sub" style="margin-bottom:12px"><!--pnid:v2tJk7Fi5AQp84N2EQV2Ke-->给 agent 一次任务用的临时凭证，不是密钥本身。</div>
+            <div data-page-node-id="fzC6ZUrJeEXZdbBuxNt1Vf" class="scope"><div data-page-node-id="YY8M6RK3dXjiTwLdQSMm6W"><div data-page-node-id="dolih6vj1HCLTpTaLXAnlN" class="sn"><!--pnid:4R6eWzGb3otJc5WAg7gFPa-->调用 OpenAI API</div><div data-page-node-id="49c4PdY0lor2USdVHnRYEv" class="sd"><!--pnid:bikCyLabaPWgETV4ohAbgO-->scope：仅 chat.completions</div></div>
+              <div data-page-node-id="2h6Tg2CKy2Ee3iGYPPLsB1" class="toggle on" onclick="this.classList.toggle('on')"><i data-page-node-id="GfpNItAx6CBk0iwE9fY9hI"></i></div></div>
+            <div data-page-node-id="MzKGyAZbeLWvJqdVJLD2W9" class="scope"><div data-page-node-id="b3ayGXMjC3RolBKc0NbYI2"><div data-page-node-id="JzQjKm8MexeAdNUia3gttj" class="sn"><!--pnid:zCTpDchrcEYfAhEk8lw1N8-->读取 GitHub 仓库</div><div data-page-node-id="3y30FLo71fflEX6Tzm2Nm4" class="sd"><!--pnid:uiNPUCaTbJb7cXx8syoYQE-->scope：仅 repo:read</div></div>
+              <div data-page-node-id="q2MuWQxHncr22pKXlEIBiz" class="toggle" onclick="this.classList.toggle('on')"><i data-page-node-id="8oPzVr8TfMqKGswTY2iH1D"></i></div></div>
+            <div data-page-node-id="b6DNNyy1ao0dVvoUUl2Ai0" class="scope"><div data-page-node-id="KbXgXRYSqPgtrxCe8kz2cZ"><div data-page-node-id="VtWzb4FuSFKzDjEtl33bj9" class="sn"><!--pnid:5c2XQDhWiBocpMRDXCFYlP-->写入操作</div><div data-page-node-id="XBQyd9k3D143cDMPJFz2Ot" class="sd"><!--pnid:fIY0uGAaHk8zN2YrKt9vzk-->默认关 · 需逐次人工批准</div></div>
+              <div data-page-node-id="S94nQA8t9NuTYmptyZLlos" class="toggle" onclick="this.classList.toggle('on')"><i data-page-node-id="eDBNBQUNXaCYbKAS2qDCqy"></i></div></div>
+            <div data-page-node-id="4gzPanHk5KOJmEw8osyfp5" class="sec-title"><!--pnid:t4SORc3stNbuXIOCX7hFeR-->有效期 <span data-page-node-id="s56339BcSSMtmXZNEMM55I" style="float:right; color:var(--teal)"><!--pnid:5jVUcikYOH4Z6mQVkoLMqO-->约 1 小时</span></div>
+            <div data-page-node-id="ZaOk57xBBw59p4jTaSBTYV" class="slider"><i data-page-node-id="9u2ZxJ28mVkkyr6GbV53xo"></i></div>
+            <div data-page-node-id="lPDSHeihZYI7cigweBpXP5" class="sub" style="display:flex; justify-content:space-between"><span data-page-node-id="GCDIO8otC5seUYRGsoX2tA"><!--pnid:t0jyEMm5SDByLzgeAtYFq3-->15 分钟</span><span data-page-node-id="rw0p5zTUabTOy8K27CvqgK"><!--pnid:LIe5LONkioRWqvyKTzaYt8-->24 小时</span></div>
+            <div data-page-node-id="dJA0A7PvI4EaJLR8IT6Eis" class="sec-title"><!--pnid:tMD7vwuKYidMJhz4LyCqMn-->签发的令牌（agent 只见这个）</div>
+            <div data-page-node-id="noeFW2HHSXbQbv7mmnNBKC" class="token-out"><!--pnid:UflmExSRryuqau4m1abawm-->cap_01J8X…TOKEN<br data-page-node-id="udWh1cYRkYTishMcSU4W56"><!--pnid:7yJeOwVFu7bpRy5qZDuHYQ-->scope: chat.completions:read<br data-page-node-id="GYZ0eJpyzXoLfwG8QSRmIz"><!--pnid:F0aMV35OAazyLNcwAY7ar2-->ttl: 3600s · revocable: true<br data-page-node-id="1QPDLbgNDHVbSGR7EpZ6WA"><!--pnid:Rn17m44Wkc4sKSQa8zwDHq-->key_material: NEVER_EXPOSED</div>
+            <button data-page-node-id="fBdlet9zf0xTlcBRcxwNea" class="btn" onclick="go(3)" style="margin-top:14px"><!--pnid:30xceSAEReiymPoE6C7lAw-->签发并交给 agent</button>
+            <div data-page-node-id="31hmsa2b1SKSWbaJdhYBad" class="sub" style="text-align:center; margin-top:10px"><!--pnid:iOPcfLLn7ctvJgo5YxFX5h-->随时可一键收回 · 下次请求即失效</div>
+          </div>
+        </div>
+        <div data-page-node-id="uZffhnmQtoJxKacV1ubXa6" class="home-ind"><i data-page-node-id="dvqmoizqwBSnlagreESNb0"></i></div>
+      </div>
+
+      <!--pnid:jnNfgfbGohCrZ5dKNjZ6oD--><!-- S3 待批队列 -->
+      <div data-page-node-id="UpwiCSfXYcvrt0uEtBK3nX" class="screen" data-s="3">
+        <div data-page-node-id="blJ2isxNuzdynzFo9TJUbq" class="navbar">
+          <div data-page-node-id="a20V9ldmgJPdHrXVVsGace" class="back" onclick="go(2)"><!--pnid:lPTYLnpnzBreZr0xsUdZ3K-->‹</div>
+          <div data-page-node-id="Vafl86CtmtGxDqEcHPjK4f" class="title"><!--pnid:IQ5fN4nRRKrVYxL8FaYqLZ-->待你批准</div>
+          <div data-page-node-id="BnIdCyFHSc0wG92cgRPUc9" class="act"><!--pnid:FQKJTGWtu6vGwOGkHficoG-->全部处理</div>
+        </div>
+        <div data-page-node-id="4Fc9P9dx8LaS019yBeXI01" class="content">
+          <div data-page-node-id="BKpBY8WNmnh6OqpSDq66GP" class="pad">
+            <div data-page-node-id="Xs3sIKH89gzT4z5tY0I648" class="sub" style="margin-bottom:12px"><!--pnid:X7FoGhF5jJ5RauCVZs2oFW-->正常情况零打断。只有不确定或写操作时才问你。</div>
+            <div data-page-node-id="7Qt6T3XFZzN5KOFPS00PqB" class="req">
+              <div data-page-node-id="l2JNZ4hd0H46glGsY7oRAi" class="rh"><span data-page-node-id="dyOIAdUoxHFOd47kjjybKy" class="who"><!--pnid:7nuV1zP0kjDwGpjoWf3QAA-->Research Agent</span><span data-page-node-id="uDp4fnITKdnTuH4qs52GGi" class="act-tag"><!--pnid:Z5AfVApVONWN9kwbObKMom-->写操作</span></div>
+              <div data-page-node-id="7y0R2uT6w5uEBgjdKzQ3hU" class="desc"><!--pnid:R0Pbbmkpsk13BpjzC3oHTA-->想向你的笔记库写入一份调研报告（新建文件，不覆盖）。</div>
+              <div data-page-node-id="9qhIEcwOL3Vqnka8O8AAdA" class="meta"><!--pnid:JK4HIl1bHgx62hZbpW4p1i-->scope: notes:write · 用令牌 cap_01J8X · 剩余 42 分钟</div>
+              <div data-page-node-id="EFjKjhzdlvxqkykNzv1skQ" class="btns"><button data-page-node-id="X3LL9KUtBlK9E4AnQXg2cB" class="deny"><!--pnid:foUPzbNvOcHfXFeoHQGJle-->拒绝</button><button data-page-node-id="mJecXaGU7bEQ4QbRa0BzwX" class="allow" onclick="this.closest('.req').style.opacity='.45'"><!--pnid:WXQcjt3Jyj5zQNH5a8aLJa-->批准这一次</button></div>
+            </div>
+            <div data-page-node-id="am6pYyvhYJZdoOOFVhxU7U" class="req">
+              <div data-page-node-id="8UqrQjwkEp6NlsLycyR24X" class="rh"><span data-page-node-id="XCh3qq1UQnROQ5IkfNbfho" class="who"><!--pnid:ScjdYODPS6aKqTIY3xBs64-->Coding Agent</span><span data-page-node-id="63hQJUNnWqCE1k2Q0A9hkl" class="act-tag"><!--pnid:i8UXj0j0xHlBFIFhbSloQ3-->异常</span></div>
+              <div data-page-node-id="fWM8yu6AujkaiZiEU84d8C" class="desc"><!--pnid:gxr52MLVDryawYAT4SXXFq-->检测到从远程桌面发起调用，且地理位置发生不可能跳变。</div>
+              <div data-page-node-id="exLuBYq6suQXAQ92ArpBaR" class="meta"><!--pnid:0aqYMKaqCETclRKBc00Ynk-->按规则必须转人工 · 不会自动放行</div>
+              <div data-page-node-id="DkFIPNZXaMVsN0VTMbNaQR" class="btns"><button data-page-node-id="k8AkePgXyqRwXDZ423rwlC" class="deny"><!--pnid:cS399mHSp7Sde4wri5YGRw-->拒绝</button><button data-page-node-id="V47RVOtuXu0Hg41fFgBGHU" class="allow" onclick="this.closest('.req').style.opacity='.45'"><!--pnid:mJE658eMqE4GmhNvIULQMm-->确认为我本人</button></div>
+            </div>
+            <div data-page-node-id="mozVw9MifrzH8q8utOyEhu" class="why" style="margin-top:6px"><!--pnid:AecUv0oxlZ2mIXDCNrcdgg-->拒绝或批准都会落本地防篡改日志，含精确时间与调用方。</div>
+          </div>
+        </div>
+        <div data-page-node-id="n06Gf77DQhmNz5yxYrJIqo" class="home-ind"><i data-page-node-id="VsqCJi80ixXmm8FeOS5kbk"></i></div>
+      </div>
+
+      <!--pnid:72gLcsX9tWSXni1EHJ9nOr--><!-- S4 在场与认证 -->
+      <div data-page-node-id="OnxFchuHO3j7TNK6fro2GW" class="screen" data-s="4">
+        <div data-page-node-id="X2GYJYXeXHjg6VKF1b5S14" class="navbar">
+          <div data-page-node-id="cjAXF0LJ56FYu5iqrxVGvR" class="back" onclick="go(0)"><!--pnid:JBqym1c4kMN1JgOmHrYeT5-->‹</div>
+          <div data-page-node-id="JqDyAnHShV9F9nWHG2DeQi" class="title"><!--pnid:HMoJM2WxfzIggZkeEuSmIH-->在场与认证</div>
+          <div data-page-node-id="vNPnOndJPp5iwIIZZDFKdN" class="act"></div>
+        </div>
+        <div data-page-node-id="BQ83uqAXBYMV4BG0n1S2EJ" class="content">
+          <div data-page-node-id="unPeJ9W0TVPW4xxaGsknO8" class="pad">
+            <div data-page-node-id="K9Cc2pM99UBReEi1p4se0v" class="presence-hero">
+              <div data-page-node-id="QlxuCPDMsE3Jd0GVQp0AIm" class="ring"><!--pnid:QOc1hvnYQNAFM5IDRJqcpf-->◎</div>
+              <h3 data-page-node-id="nI9KKQmvErFv84kop5dL2Y"><!--pnid:seKEDeUblnhIavhMoPalE1-->手机在场 · 持续担保中</h3>
+              <p data-page-node-id="z3d6Q8un3IErj6pNTtzKRb"><!--pnid:2SVciFlujtnw2KCiXj1lxn-->加密蓝牙持续互证 · 手机离开即停止担保</p>
+            </div>
+            <div data-page-node-id="eOSQI6ZdbB30LpFyiFT6ar" class="phone-mini"><div data-page-node-id="cyVTza41IC1SUNGKuJybyU" class="pi"><!--pnid:Nu4ZRKzZWHyvbnsZJaSLZM-->✓</div><div data-page-node-id="ZZ5jclssczHgPSfmtsBqyu" style="flex:1">
+              <div data-page-node-id="SGetfra5nQ2hXmLBKt2wpf" class="pt"><!--pnid:qHKsQr1VjOqygYtE3JZK6R-->注册设备已配对</div><div data-page-node-id="bKDADsRAwZ8CFfQaZC9Gpq" class="pd"><!--pnid:BmuZNJCJpZNEBaHFshgePU-->硬件密钥签名 · 一次配对长期使用</div></div></div>
+            <div data-page-node-id="DHWiKqoAwEKzvn28jrVhxf" class="phone-mini"><div data-page-node-id="NzTRm0C7affEyhQ08ZJFug" class="pi"><!--pnid:Z9oMdGJkmkcVxUfa2n7OX4-->✓</div><div data-page-node-id="O4800FejC2XnhJKJ3ce4fl" style="flex:1">
+              <div data-page-node-id="kiM4YxPTM4yEvllxj4hBGL" class="pt"><!--pnid:CIEvlQUxE7KaAuVxuA06vX-->信任依据：设备在场</div><div data-page-node-id="B4afCLXObqQ588tBvhzq4y" class="pd"><!--pnid:1VSCWtVBQ8hdLSbN0eP4Ky-->不采集击键 · 截屏 · 生物 · GPS</div></div></div>
+            <div data-page-node-id="C35Xm8M7qCS7S0N9qbqbpR" class="sec-title"><!--pnid:ofDid5WPQi2s5aUdb84qZY-->如何验证「在场不等于身份」</div>
+            <div data-page-node-id="GGkPtUc3dr8JO6mGdMVzoA" class="limit"><b data-page-node-id="1DP4Q6gLoNXMbqOwtbxKPR"><!--pnid:LFfX1LEClQuDgxsppEMGir-->它证明了什么</b><p data-page-node-id="QNSsXsyfes8aMUaCa5nGUN"><!--pnid:BwqwT7so5GKyyA8aQu6cp1-->注册手机此刻在电脑旁边，且加密链路完好。</p></div>
+            <div data-page-node-id="kGykueYAawUEsRMU5xsOqu" class="limit"><b data-page-node-id="KF3wUXZo3hxLrLIZc7KNqd"><!--pnid:k3h1Pg1u2GIlz8T76EiJXJ-->它不证明什么</b><p data-page-node-id="95xkh1YHnI0HFuX3JdiqC0"><!--pnid:hdYhpMU0SoMhEtcQcAmlYH-->不证明是谁在打字；被胁迫登录无法区分——我们明确写出这条。</p></div>
+            <div data-page-node-id="3fffpxElaoF5nGkCwdmzVC" class="why" style="margin-top:12px"><!--pnid:sxhwJd5bBILIRbtckybzrG-->忘带手机？有明确的安全回退方式，不靠牺牲安全强行放行。</div>
+          </div>
+        </div>
+        <div data-page-node-id="o13JE6q9Ah43iNI2y4Z966" class="home-ind"><i data-page-node-id="llZZtyS7E0TAQuwO2ZA3Mk"></i></div>
+      </div>
+
+      <!--pnid:opvzXJXRGagdqxM9xbQUJZ--><!-- S5 出流地图 -->
+      <div data-page-node-id="qhQ3VY6MvEbwvmH4vP95Ae" class="screen" data-s="5">
+        <div data-page-node-id="oTbr6HgtZeMx4amLeCfOwB" class="navbar">
+          <div data-page-node-id="HcLLtuZJOfaSzFpnNBLPFX" class="back" onclick="go(0)"><!--pnid:Z6VJEW6g0204nebAIsTFRI-->‹</div>
+          <div data-page-node-id="lNMgHORYPE3jl03xIOZkHY" class="title"><!--pnid:7BHz5QegYsAoelTY1LzfH6-->出流地图</div>
+          <div data-page-node-id="Bwhf4PV1w4YjDrsSqQCSDU" class="act"><!--pnid:0Q7lgVEeW4NvesYIOUsHUr-->规则</div>
+        </div>
+        <div data-page-node-id="suKuR7a6lqNIFrrSdTYOqm" class="content">
+          <div data-page-node-id="QYntnkRZvRieh07XTMQG7a" class="pad">
+            <div data-page-node-id="jxmRp5I2cKaQuvl0bjgirm" class="sub" style="margin-bottom:12px"><!--pnid:wIAhIuszNxWQj3g3ROrmx1-->每个应用正在连往哪里。未知目标默认拦截并提示。</div>
+            <div data-page-node-id="ddHaWMyTUZGWixpjMDe8EY" class="app-row">
+              <div data-page-node-id="c3qJrd09NJHX7LWNY1Lole" class="ar-h"><span data-page-node-id="goyh0i2JQX8YYEdsgHwRzn" class="an"><!--pnid:3FciZ0bLSA6fM4YSMUXQrg-->笔记同步器</span><span data-page-node-id="cmP9HyxVidU2p7E96G87zw" class="flag ok"><!--pnid:5K1tqTt5Hr82UTF1PO3cXZ-->允许</span></div>
+              <div data-page-node-id="spZIv2GmyWk2LAXwpGt1CZ" class="dest"><!--pnid:dHe06fesEjAdacpiKA8lIa-->→ notes.cloud.example:443</div>
+              <div data-page-node-id="fdwZXn18GC0RGsiD5UluXa" class="link-viz"><span data-page-node-id="effKN6ts5q21QBv7ffp3yv"><!--pnid:iIU00aoyzK5cQH2VmumWrv-->已申报</span><span data-page-node-id="SClULgp6Shq9xh5oB4Merh" class="line"></span><span data-page-node-id="Bob62VInImwiQP0iu5pZrW"><!--pnid:tdbOLhbAnVzDOR19G5YRdN-->加密</span></div>
+            </div>
+            <div data-page-node-id="yi1sIwvxg9gzsDDrU6Phiw" class="app-row" style="border-color:#FCA5A5">
+              <div data-page-node-id="1bUQXoEprl110Fc6uhhzUR" class="ar-h"><span data-page-node-id="wFfOQO5AMoRT5BpOV1Ety2" class="an"><!--pnid:zcfwTDu1ssicvDwTRqx2PL-->某第三方插件</span><span data-page-node-id="3stBIWVYOxXfbpcxJxsOtd" class="flag bad"><!--pnid:i9GVX3DYT1koHDMnQhIhtZ-->已拦截</span></div>
+              <div data-page-node-id="6OCJmgQqyl6dKvAE6W7uek" class="dest"><!--pnid:06o86wwoGF2suwNRxzINZO-->→ track.adsocial.example · 携带文件名</div>
+              <div data-page-node-id="dYEHI3BCgh7NebZyTRCOc4" class="link-viz"><span data-page-node-id="nmhuw66ml08ToSTGorywIG" style="color:var(--bad)"><!--pnid:fcxMFRBe4A7QDtFeX937NC-->追踪像素外传</span><span data-page-node-id="gBNbVeP5lpgenydDezGLLQ" class="line"></span><span data-page-node-id="u0OsuDzqRrFUayRmsVMUEk"><!--pnid:yd5c6fRNWSOLSUhGFryBoI-->未申报</span></div>
+            </div>
+            <div data-page-node-id="k9iiSinbnhCWll3upQkUy6" class="app-row">
+              <div data-page-node-id="Jwa3PSx6nYXD6yAs43QlK8" class="ar-h"><span data-page-node-id="A65IDLzqhEEESiTAMrGgRY" class="an"><!--pnid:CmX7dOXtwWfkI495G6h0sf-->AI Assistant</span><span data-page-node-id="BTcMxV8vgvbO3Pn6qTBFkg" class="flag unk"><!--pnid:VgvEj4x80n3reL7IO7BpBf-->需批准</span></div>
+              <div data-page-node-id="KhXDPWGUdQ8r0OF43xxnZ3" class="dest"><!--pnid:S9AJrpoWYt8JBXyC9y0EaB-->→ api.llm.example:443 · 首次连接</div>
+              <div data-page-node-id="OGVZg7ftOrjW6t4CwIIFgK" class="link-viz"><span data-page-node-id="hOa13qlCehMM6sjsi1L7Ew"><!--pnid:Ig8ZGZaoar06oz8AZ0jkn0-->新目标</span><span data-page-node-id="HFvS645wSLFIVCMIiXJoIP" class="line"></span><span data-page-node-id="1WpBawTnZ4IIynQkNRtQhr"><!--pnid:OUN5fgBwmFQh7BCibbikfU-->等待你决定</span></div>
+            </div>
+            <div data-page-node-id="sNtu0h6W6NRjEPPv7OVtSw" class="why" style="margin-top:6px"><!--pnid:bjO0WkBSroeixhtXxu11ww-->出流可视化能发现外传，但不替代端到端加密——这是两件事。</div>
+          </div>
+        </div>
+        <div data-page-node-id="M4peMiu8ZmV8FwPuyb5HXc" class="home-ind"><i data-page-node-id="Fr8Mfwh5VOP71YLv3RL16i"></i></div>
+      </div>
+
+      <!--pnid:CH8mOIBuDVNqTmC1EQIlg9--><!-- S6 携带中心 -->
+      <div data-page-node-id="Ae4XZHNU1PIh1dsqejiZOj" class="screen" data-s="6">
+        <div data-page-node-id="Axn0hLIgBHx1ddJpcjTaPE" class="navbar">
+          <div data-page-node-id="zZtHgrL8FtcBt97ZTh0kB8" class="back" onclick="go(0)"><!--pnid:irRGXBaRrshfMW0QpFgscf-->‹</div>
+          <div data-page-node-id="5ttNo7rw79vSw7ndfLH0XD" class="title"><!--pnid:Dy5bED1ArzvLIw7POt2hX1-->携带中心</div>
+          <div data-page-node-id="8J5bltXeyR0vmm1cOvS7xz" class="act"></div>
+        </div>
+        <div data-page-node-id="rJrRYIiqXZf3dW6XG86QRk" class="content">
+          <div data-page-node-id="KMD8UOLawiFHXUGIJyLvuq" class="pad">
+            <div data-page-node-id="kM5OGll7z7hd8WHnwO97ev" class="carry-hero"><div data-page-node-id="V9u6m1qEZ52ePVYb3krsvx" class="ic"><!--pnid:SRnnfEzJI2ERKSWh9cItzk-->📦</div>
+              <h3 data-page-node-id="zVMOCnVFEK2RWYofCrsxk3"><!--pnid:Ql87UXaCM3n3huZu8FIHqx-->服务关停也不怕</h3><p data-page-node-id="Gtjs5UwpOJDHQzAk8pcYrL"><!--pnid:C4IiGKVnK3KAlcJd7eFRnX-->全部数据整包导出为开放格式，不依赖 Haven 也能读取。</p></div>
+            <div data-page-node-id="TmG4GZX5grORFQwuz95qeN" class="pack"><div data-page-node-id="mkPJ3J89FSvFCgu406rat6"><div data-page-node-id="vSNKsKnvwgRfdLw9xIo4Ve" class="pn"><!--pnid:VL4hyvM53QFV30kzU0QRjn-->密钥与令牌配置</div><div data-page-node-id="4u9aQlTtBkjWKzJ8ij5Opk" class="ps"><!--pnid:KZFNmgq3j4YCiGazZiAL2g-->加密导出 · 开放格式</div></div><div data-page-node-id="1b2PMDS8aJSX1yCQt8ipxd" class="sz"><!--pnid:AyDhA90JODb0Y6jw7B3LAC-->12 项</div></div>
+            <div data-page-node-id="mUTPEfBhFqu9z7q2Kc0fzq" class="pack"><div data-page-node-id="yoUkIGkYMpspWiQDnfyaqc"><div data-page-node-id="dpl8ZU4olb0RcJB9qC3PGf" class="pn"><!--pnid:MbWLCSoloQQ3oLPjBfh0Xi-->本地事件数据</div><div data-page-node-id="tpXNkbzLJ2VwSyW7zodPvm" class="ps"><!--pnid:goSxTgoVYBQ3vtiMHViWwn-->Parquet · 通用可查</div></div><div data-page-node-id="wnMiYS1GYkAVRovLFuzMBX" class="sz"><!--pnid:81Qk8CECJLgsNFXwdlqF3i-->2.4 GB</div></div>
+            <div data-page-node-id="szgQWDhSZfJNRj94B0WklT" class="pack"><div data-page-node-id="JvdEIMLELu2K1QTgwdh9Ov"><div data-page-node-id="SAsMtzu4UywYZAz0h4l9Fy" class="pn"><!--pnid:iruy2SoKPa76oKMPw3bHYM-->审批与审计记录</div><div data-page-node-id="hnYEh65L57Eez8YzNvpcR9" class="ps"><!--pnid:hNeXeI2eUX53Bue4QjBrTa-->防篡改链 · 可校验</div></div><div data-page-node-id="x5DgYTckcuI5ZjiFF2GPR4" class="sz"><!--pnid:15Dwe04jaOFLGLKVuAFekO-->386 条</div></div>
+            <div data-page-node-id="JHIkQSMyUrpphMQaJu0h5c" class="sec-title"><!--pnid:fqEA6zn8bkUoE0U6AaipNc-->整包校验和（导出后自行核对）</div>
+            <div data-page-node-id="EJMrh5zAtrezAaSJ1UCy5C" class="checksum"><!--pnid:WDQ9F4Wp50NFUeSdkihEkN-->sha256:7f3a9c…e1b04d · 不含任何回传端点</div>
+            <button data-page-node-id="1QJPw5vexQmhJDGXgwmtpz" class="btn" onclick="go(7)" style="margin-top:14px"><!--pnid:v4MpDKESNda7LAFaGQEG01-->一键导出整包</button>
+            <div data-page-node-id="4W7tcSf8kbJYyGg8XdWiql" class="sub" style="text-align:center; margin-top:10px"><!--pnid:s7chcXnWl0G4RvovA3z7qT-->不带走会失去什么？我们会明确告诉你。</div>
+          </div>
+        </div>
+        <div data-page-node-id="hswXkRZrpGKP9CxMY9LUGf" class="home-ind"><i data-page-node-id="6o9yCH6f8Lc4W2Drc4XAtw"></i></div>
+      </div>
+
+      <!--pnid:qgBrSB5xmefYmyuPwGWnMb--><!-- S7 诚实边界 -->
+      <div data-page-node-id="NpJh64ua7BHqln9UJuPA9H" class="screen" data-s="7">
+        <div data-page-node-id="Y4UktKc7NNWVRhEvhvCEkZ" class="navbar">
+          <div data-page-node-id="u8zB9rS9h0rsqJrxd1RGXV" class="back" onclick="go(6)"><!--pnid:ISQscPGCIBEhARtvdwruHC-->‹</div>
+          <div data-page-node-id="SaI5zmmwtJemyTKxRHr9ri" class="title"><!--pnid:Ys0EfTHPqVxUW3269mXr57-->诚实边界</div>
+          <div data-page-node-id="bd0063BwN4cS53MWZJegDU" class="act"></div>
+        </div>
+        <div data-page-node-id="pdY68L7O4BeFg0Uf48Dul0" class="content">
+          <div data-page-node-id="b7svZNQuRiEzfRxPiJhHPY" class="pad">
+            <div data-page-node-id="1B9WHl40JfsiUj8qLkuWFl" class="h-hero" style="font-size:19px"><!--pnid:g2PRpDLNzzueTs59zMYTey-->它<em data-page-node-id="GVRfIcLebpukdKxxKLeKmA"><!--pnid:vMeeTQMTHo8edYXjCR3f11-->不</em><!--pnid:owDvtfbxJdV5KgspetuHWE-->做什么</div>
+            <div data-page-node-id="UzlX4XKBmh3NnH4b7oNxC0" class="sub" style="margin-bottom:14px"><!--pnid:XKFMsE5BEF7AldNsDulvcZ-->主权的承诺，从承认边界开始。</div>
+            <div data-page-node-id="LWERt0s72OX8YooZiE97ut" class="limit"><b data-page-node-id="dN8i4Rubw7kSV0khETn1mI"><!--pnid:euoGP6rPVUsNZEnFOHVzXA-->不识别是谁打字</b><p data-page-node-id="d9UQ2soIPQfo23AcbEBmkq"><!--pnid:6moPitVNdThUMglYYheujq-->在场只证明注册手机在设备旁，不证明具体是谁。</p></div>
+            <div data-page-node-id="b9Jyr5oP7V7uZKvZ0hYsuc" class="limit"><b data-page-node-id="oE7eP6n8LZJnSJyo20OSdZ"><!--pnid:DLyEbCwGySPjpbzfxNPCkm-->不防胁迫登录</b><p data-page-node-id="SGkjQcgJRNxFB7jAsIhf9X"><!--pnid:T9lhcLtXoPKeDLyZF3tB7G-->若你被诱导在自己设备上登录，任何第二因素都无法区分。</p></div>
+            <div data-page-node-id="m18BtwTSurMMMJ2fOLw25v" class="limit"><b data-page-node-id="qLeN222IbUhmuHPVYZHXcX"><!--pnid:nVaQbzUxeVDoTl9BbYyBtQ-->需蓝牙与双端安装</b><p data-page-node-id="APzKrEX54zExl39PmXlQRR"><!--pnid:CSD3vVfEyKWwJUc7kctLuu-->依赖手机与电脑都装应用并开蓝牙；忘带手机需回退方式。</p></div>
+            <div data-page-node-id="9H7jOCEpOjJXIr2DrZa7Zm" class="limit"><b data-page-node-id="myWCH6XBY3c4ZsZbGVgLqk"><!--pnid:A1byiL6rV3QbTvZtI77ZCQ-->自托管需自己运维</b><p data-page-node-id="cl73IWHUJmrYEKVZOBfEb7"><!--pnid:7mk8dVVAfeqb12ozoVynDW-->本地方案意味着你自行负责备份与硬件安全。</p></div>
+            <div data-page-node-id="MpcyIzmGqOV7lrlCV9M7RP" class="limit"><b data-page-node-id="L3ImrBBdH8YR34suf0fQr4"><!--pnid:BcUUQUgh8Z1Q9tfs0jJrb6-->拦截不等于加密</b><p data-page-node-id="7YCMduc9GcteqODzj3ikX9"><!--pnid:xUGJfUnv4gFv5GxvSJZkBW-->出流可视化能发现外传，但不替代端到端加密。</p></div>
+            <div data-page-node-id="RvIajDdkvppXk57jjq6zJv" class="why"><!--pnid:RKhlyKMgHTFd9yicByPChe-->我们不做「绝对安全」这种承诺——那本身就是不安全。</div>
+          </div>
+        </div>
+        <div data-page-node-id="u6a09PDse6qztJHJMwFTPn" class="home-ind"><i data-page-node-id="rhjGb8ZQAIGJivgIjVwjNN"></i></div>
+      </div>
+
+    </div>
+  </div>
+
+  <button data-page-node-id="duAmgwCqZ1vBcqzG6GYHps" aria-label="下一屏" class="nav-btn" id="next"><!--pnid:qB33sQpTNUpr8HjgL5GuT6-->›</button>
+</div>
+
+<div data-page-node-id="K2L79IHe78EE99VJ9HU6Ku" class="footbar">
+  <div data-page-node-id="k1KCaFDLXlweSDxR4amdyK" class="dots" id="dots"></div>
+  <div data-page-node-id="QS8NjXI2qbR8TDQDy6Vfyg" class="scene" id="scene"></div>
+  <div data-page-node-id="Mhkcy5NLDdJmdi8rP7KkrP" class="tabs" id="tabs"></div>
+  <div data-page-node-id="rESIolxkivR5XKBtjKzlJb" class="legend"><!--pnid:L3unTNkDaolMwsMKmq8X9D-->← → 方向键切换 · 点击屏幕标签跳转 · 手机内按钮与返回均可点击</div>
+</div>
+
+<script data-page-node-id="4tXqaGLFXL9jGqh8yrgBpv" data-pnid-children="8md07pKTU3lcMBqbadUDmN">
+  const screens=[
+    {name:"① 本机总览",scene:"<b>用户此刻在想：</b>我不用注册就能看清楚——现在谁在访问我的东西、有几件事等我批、有没有异常。"},
+    {name:"② 密钥保险柜",scene:"<b>用户此刻在想：</b>我的密钥都在这台机器上。连我自己都看不到明文，AI 更不可能偷走。"},
+    {name:"③ 签发令牌",scene:"<b>用户此刻在想：</b>要给 AI 用 OpenAI key，但只让它干这一件事、用一小时，随时能收回。"},
+    {name:"④ 待批队列",scene:"<b>用户此刻在想：</b>AI 想写东西、或出现了异常登录——这些必须我亲自点头，别自作主张。"},
+    {name:"⑤ 在场与认证",scene:"<b>用户此刻在想：</b>我离席电脑会不会被人用？靠手机在不在旁边来判断，比录我的指纹更让我安心。"},
+    {name:"⑥ 出流地图",scene:"<b>用户此刻在想：</b>有没有软件偷偷把我的文件名发去广告平台？看见了，我就能拦。"},
+    {name:"⑦ 携带中心",scene:"<b>用户此刻在想：</b>哪天这服务关停了，我的数据得能整包带走，不能被锁死。"},
+    {name:"⑧ 诚实边界",scene:"<b>用户此刻在想：</b>别吹「绝对安全」。告诉我它做不到什么，我才敢信它做得到的部分。"}
+  ];
+  let cur=0;
+  const els=[...document.querySelectorAll('.screen')];
+  const dots=document.getElementById('dots');
+  const tabs=document.getElementById('tabs');
+  const scene=document.getElementById('scene');
+  screens.forEach((s,i)=>{
+    const d=document.createElement('button');d.onclick=()=>go(i);dots.appendChild(d);
+    const t=document.createElement('button');t.textContent=s.name;t.onclick=()=>go(i);tabs.appendChild(t);
+  });
+  function go(i){
+    cur=(i+screens.length)%screens.length;
+    els.forEach((e,k)=>e.classList.toggle('active',k===cur));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+    [...tabs.children].forEach((t,k)=>t.classList.toggle('on',k===cur));
+    scene.innerHTML=screens[cur].scene;
+  }
+  document.getElementById('prev').onclick=()=>go(cur-1);
+  document.getElementById('next').onclick=()=>go(cur+1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft')go(cur-1);
+    if(e.key==='ArrowRight')go(cur+1);
+  });
+  go(0);
+</script>
+</body>
+</html>

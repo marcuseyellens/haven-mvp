@@ -1,0 +1,30 @@
+name: Haven CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm install --no-audit --no-fund --cache ./.npm-cache
+      - name: 类型检查与生产构建
+        run: npm run build
+      - name: HAC 验收测试（16 项）
+        run: npm test
+      - name: HDR-01～10 静态门禁
+        run: npm run ci
+      - name: 构建产物无回传端点复核
+        run: |
+          if grep -rEo 'https?://[^"'"'"' )]+' dist/ | grep -v 'www.w3.org'; then
+            echo "构建产物含外传端点，阻断发布"; exit 1
+          fi
+          echo "构建产物零回传端点 ✓"
